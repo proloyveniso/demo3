@@ -449,3 +449,10 @@ body.legal{background:var(--white);color:var(--black);line-height:1.6}
 .badge--analytics{background:#fff3e0;color:#e65100}
 .badge--marketing{background:#fce4ec;color:#c62828}
 .badge--functional{background:#e3f2fd;color:#1565c0}
+
+/* ── CONNECTING-DOTS FIELD ───────────────────────── */
+/* A container marked data-network gets a code-drawn canvas (assets/js/network.js) laid behind its content.
+   The red glows stay absolutely positioned; everything else is lifted above the canvas. */
+[data-network]{position:relative;overflow:hidden}
+[data-network]>.net-canvas{position:absolute;inset:0;display:block;pointer-events:none;z-index:0}
+[data-network]>*:not(.net-canvas):not([class*="__glow"]){position:relative;z-index:1}
