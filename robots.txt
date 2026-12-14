@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://veniso.com/sitemap.xml
