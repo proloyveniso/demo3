@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="256x256" href="favicon-256.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script>document.documentElement.className+=' js';</script>
+<script>(function(d){d.className+=' js';try{if(localStorage.getItem('veniso-theme')==='light')d.setAttribute('data-theme','light')}catch(e){}})(document.documentElement);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -38,7 +38,7 @@
         <a href="about.html">About</a>
         <a href="contact.html" class="btn btn--red nav-cta">Talk to us</a>
       </nav>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Toggle menu">Menu</button>
+      <div class="nav__end"><button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button><button class="nav__toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Toggle menu">Menu</button></div>
     </div>
     <nav class="nav__mobile" id="nav-mobile" aria-label="Mobile navigation">
       <a href="index.html">Home</a>
