@@ -24,6 +24,8 @@
 
   var RED = [196, 30, 58];
   var WHITE = [246, 246, 248];
+  var INK = [40, 40, 48];          // light theme: the "white" dots turn dark so they still read on a pale hero
+  function isLight() { return document.documentElement.getAttribute('data-theme') === 'light'; }
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var FIELDS = [];
 
@@ -80,6 +82,7 @@
     document.addEventListener('visibilitychange', function () { self.kick(); });
     window.addEventListener('resize', function () { self.resize(); });
     if (reduce.addEventListener) reduce.addEventListener('change', function () { self.resize(); });
+    document.addEventListener('veniso:theme', function () { self.draw(0, true); self.kick(); });
     this.kick();
   }
 
@@ -220,6 +223,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     var i, j, a, b, dx, dy, d, alpha, sameHub;
+    // light theme: same picture, but faint red on white washes out, so lines and dots get more ink
+    var light = isLight();
+    var LINE = light ? 1.8 : 1, DOT = light ? 1.4 : 1, ALT = light ? INK : WHITE;
 
     var pts = [];
     for (i = 0; i < this.hubs.length; i++) pts.push({ x: this.hubs[i].x * w, y: this.hubs[i].y * h, n: this.hubs[i], hi: i });
@@ -245,7 +251,7 @@
           this.linkCount++;
           alpha = (1 - d / (this.linkDist * 0.62)) * 0.055;
         }
-        ctx.strokeStyle = rgba(RED, alpha);
+        ctx.strokeStyle = rgba(RED, Math.min(1, alpha * LINE));
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
     }
@@ -253,13 +259,13 @@
     for (i = 0; i < pts.length; i++) {
       a = pts[i];
       var breathe = still ? 1 : 0.9 + 0.1 * Math.sin(t * 0.3 + a.n.phase);
-      var col = a.n.white ? WHITE : RED;
-      var base = (a.n.isHub ? 0.46 : (a.n.white ? 0.28 : 0.19)) * (0.5 + 0.5 * a.n.depth) * breathe;
+      var col = a.n.white ? ALT : RED;
+      var base = Math.min(1, (a.n.isHub ? 0.46 : (a.n.white ? 0.28 : 0.19)) * (0.5 + 0.5 * a.n.depth) * breathe * DOT);
       ctx.fillStyle = rgba(col, base);
       ctx.beginPath(); ctx.arc(a.x, a.y, a.n.r, 0, Math.PI * 2); ctx.fill();
       if (a.n.isHub) {
         // a ring is what makes a hub read as "a node that matters" rather than a speck of dust
-        ctx.strokeStyle = rgba(col, 0.16 * breathe);
+        ctx.strokeStyle = rgba(col, 0.16 * breathe * DOT);
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(a.x, a.y, a.n.r * 4.2, 0, Math.PI * 2); ctx.stroke();
       } else if (a.n.depth > 0.66) {
@@ -277,7 +283,7 @@
       var k = clamp(p.t, 0, 1);
       var px = ax + (bx - ax) * k, py = ay + (by - ay) * k;
       var fade = Math.sin(k * Math.PI);
-      ctx.fillStyle = rgba(RED, 0.34 * fade);
+      ctx.fillStyle = rgba(RED, (light ? 0.42 : 0.34) * fade);
       ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = rgba(WHITE, 0.5 * fade);
       ctx.beginPath(); ctx.arc(px, py, 1.7, 0, Math.PI * 2); ctx.fill();

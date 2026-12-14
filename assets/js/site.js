@@ -19,6 +19,35 @@ if (toggle && mobile) {
   });
 }
 
+/* ── Theme toggle ────────────────────────────────── */
+/* Dark is the default. The <head> script applies a saved "light" choice
+   before first paint; this wires the header button and keeps it in sync. */
+var root = document.documentElement;
+var themeMeta = document.querySelector('meta[name="theme-color"]');
+function applyTheme(light){
+  if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+  if (themeMeta) themeMeta.setAttribute('content', light ? '#ffffff' : '#111111');
+  document.querySelectorAll('.theme-toggle').forEach(function(b){
+    var label = light ? 'Switch to dark theme' : 'Switch to light theme';
+    b.setAttribute('aria-pressed', String(light));
+    b.setAttribute('aria-label', label);
+    b.setAttribute('title', label);
+  });
+  try { document.dispatchEvent(new CustomEvent('veniso:theme', {detail: {light: light}})); } catch (e) {}
+}
+applyTheme(root.getAttribute('data-theme') === 'light');
+document.querySelectorAll('.theme-toggle').forEach(function(b){
+  b.addEventListener('click', function(){
+    var light = root.getAttribute('data-theme') !== 'light';
+    applyTheme(light);
+    try { localStorage.setItem('veniso-theme', light ? 'light' : 'dark'); } catch (e) {}
+  });
+});
+/* keep several open tabs in step */
+window.addEventListener('storage', function(e){
+  if (e.key === 'veniso-theme') applyTheme(e.newValue === 'light');
+});
+
 /* ── Nav scrolled state ──────────────────────────── */
 var nav = document.getElementById('site-nav');
 function onScroll(){

@@ -456,3 +456,115 @@ body.legal{background:var(--white);color:var(--black);line-height:1.6}
 [data-network]{position:relative;overflow:hidden}
 [data-network]>.net-canvas{position:absolute;inset:0;display:block;pointer-events:none;z-index:0}
 [data-network]>*:not(.net-canvas):not([class*="__glow"]){position:relative;z-index:1}
+
+/* ══ LIGHT THEME ════════════════════════════════════════════════
+   Dark is the default. The header toggle sets <html data-theme="light">
+   (saved in localStorage; a tiny script in each page's <head> applies it
+   before first paint so there is no flash). Everything below only
+   overrides the parts of the dark design that would break on white. */
+
+/* Theme toggle button */
+.nav__end{display:flex;align-items:center;gap:10px}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--border-dark);color:#fff;transition:border-color .15s var(--ease),background .15s var(--ease)}
+.theme-toggle:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.theme-toggle:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.theme-toggle svg{width:17px;height:17px;display:block}
+.theme-toggle .i-moon{display:none}
+[data-theme="light"] .theme-toggle .i-sun{display:none}
+[data-theme="light"] .theme-toggle .i-moon{display:block}
+
+[data-theme="light"]{color-scheme:light;--hero-light:#f7f4f5}
+[data-theme="light"] body{background:var(--white);color:var(--black)}
+
+/* nav */
+[data-theme="light"] .nav{background:rgba(255,255,255,.9);border-bottom-color:var(--border-light)}
+[data-theme="light"] .nav.scrolled{box-shadow:0 4px 30px rgba(17,17,17,.08)}
+[data-theme="light"] .nav__links a{color:var(--grey-body)}
+[data-theme="light"] .nav__links a:hover{color:var(--black)}
+[data-theme="light"] .nav__links a.is-active,[data-theme="light"] .nav__links .nav__drop a.is-active b{color:var(--red)}
+[data-theme="light"] .nav__links .nav-cta,[data-theme="light"] .nav__links .nav-cta:hover{color:#fff}
+[data-theme="light"] .nav__toggle,[data-theme="light"] .theme-toggle{color:var(--black);border-color:var(--border-light)}
+[data-theme="light"] .nav__toggle:hover,[data-theme="light"] .theme-toggle:hover{border-color:rgba(17,17,17,.4);background:rgba(17,17,17,.04)}
+[data-theme="light"] .nav__mobile{border-top-color:var(--border-light)}
+[data-theme="light"] .nav__mobile a{color:var(--grey-body);border-bottom-color:rgba(17,17,17,.07)}
+[data-theme="light"] .nav__mobile a.sub{color:var(--black)}
+[data-theme="light"] .nav__drop-inner{background:#fff;border-color:var(--border-light);box-shadow:0 24px 64px rgba(17,17,17,.12)}
+[data-theme="light"] .nav__links .nav__drop a{color:var(--grey-body)}
+[data-theme="light"] .nav__links .nav__drop a:hover{background:rgba(17,17,17,.04)}
+[data-theme="light"] .nav__drop b{color:var(--black)}
+
+/* heroes */
+[data-theme="light"] .hero,[data-theme="light"] .page-hero{background:var(--hero-light);color:var(--black);border-bottom:1px solid var(--border-light)}
+[data-theme="light"] .hero__glow{background:radial-gradient(circle,rgba(196,30,58,.16) 0%,transparent 68%)}
+[data-theme="light"] .hero__glow2{background:radial-gradient(circle,rgba(196,30,58,.08) 0%,transparent 70%)}
+[data-theme="light"] .hero__logo-divider{background:rgba(17,17,17,.18)}
+[data-theme="light"] .hero__logo-meta{color:var(--black)}
+[data-theme="light"] .hero__logo-meta span,[data-theme="light"] .hero__stat .lbl,[data-theme="light"] .page-hero .meta,[data-theme="light"] .breadcrumb,[data-theme="light"] .breadcrumb a{color:var(--grey-faint)}
+[data-theme="light"] .hero h1,[data-theme="light"] .hero__sub,[data-theme="light"] .hero__product .name{color:var(--black)}
+[data-theme="light"] .hero__desc{color:var(--grey-body)}
+[data-theme="light"] .hero__stats-wrap{border-top-color:rgba(17,17,17,.14)}
+[data-theme="light"] .crumbs a{color:var(--grey-faint)}
+[data-theme="light"] .crumbs a:hover,[data-theme="light"] .breadcrumb a:hover{color:var(--black)}
+[data-theme="light"] .btn--ghost{border-color:rgba(17,17,17,.28);color:var(--black)}
+[data-theme="light"] .btn--ghost:hover{border-color:var(--black);background:rgba(17,17,17,.04);color:var(--black)}
+
+/* dark sections become soft grey, so pages still alternate */
+[data-theme="light"] .section--dark{background:var(--white-soft);color:var(--black)}
+[data-theme="light"] .section--dark .section__head{border-color:var(--black)}
+[data-theme="light"] .section--dark p.body{color:var(--grey-body)}
+[data-theme="light"] .section__head .right{color:var(--grey-faint)}
+[data-theme="light"] .section--red .section__head .right{color:rgba(255,255,255,.8)}
+
+/* cards, pillars, timeline */
+[data-theme="light"] .grid,[data-theme="light"] .pillars,[data-theme="light"] .timeline{background:var(--border-light)}
+[data-theme="light"] .card{background:#fff}
+[data-theme="light"] .section--light .card{background:var(--white-soft)}
+[data-theme="light"] .card:hover{background:#eeeef2}
+[data-theme="light"] .card p{color:var(--grey-body)}
+[data-theme="light"] .card--red p,[data-theme="light"] .card--red ul{color:#fdf3f5}
+[data-theme="light"] .pillar{background:#fff}
+[data-theme="light"] .pillar h3{color:var(--black)}
+[data-theme="light"] .pillar p,[data-theme="light"] .pillar ul{color:var(--grey-body)}
+[data-theme="light"] .pillar--red{background:var(--red)}
+[data-theme="light"] .pillar--red h3{color:#fff}
+[data-theme="light"] .pillar--red p,[data-theme="light"] .pillar--red li,[data-theme="light"] .pillar--red ul{color:#fdf3f5}
+[data-theme="light"] .timeline .step{background:#fff}
+[data-theme="light"] .timeline .step h4{color:var(--black)}
+[data-theme="light"] .timeline .step p{color:var(--grey-body)}
+
+/* compare table, flow, case rows and links inside former dark sections */
+[data-theme="light"] .section--dark .compare-wrap{border-color:var(--border-light)}
+[data-theme="light"] .section--dark .compare{background:#fff}
+[data-theme="light"] .section--dark .compare th,[data-theme="light"] .section--dark .compare td{border-color:var(--border-light)}
+[data-theme="light"] .section--dark .compare thead th{background:var(--white-soft)}
+[data-theme="light"] .section--dark .compare td:first-child{color:var(--black)}
+[data-theme="light"] .section--dark .compare td{color:var(--grey-body)}
+[data-theme="light"] .section--dark .compare td.us{background:var(--red-tint);color:var(--black)}
+[data-theme="light"] .section--dark .flow{background:var(--border-light)}
+[data-theme="light"] .section--dark .flow__step{background:#fff}
+[data-theme="light"] .section--dark .flow__step h4{color:var(--black)}
+[data-theme="light"] .section--dark .flow__step p{color:var(--grey-body)}
+[data-theme="light"] .section--dark .case{border-color:var(--border-light)}
+[data-theme="light"] .section--dark .case p{color:var(--grey-body)}
+[data-theme="light"] .section--dark .text-link{color:var(--red);border-bottom-color:rgba(196,30,58,.35)}
+
+/* marquee */
+[data-theme="light"] .marquee-section{background:var(--white-soft);border-color:var(--border-light)}
+[data-theme="light"] .game-icon-tile{background:var(--border-light)}
+
+/* contact band */
+[data-theme="light"] .cta{background:var(--hero-light);color:var(--black);border-top:1px solid var(--border-light)}
+[data-theme="light"] .cta__glow{background:radial-gradient(circle,rgba(196,30,58,.14) 0%,transparent 68%)}
+[data-theme="light"] .cta .section__head{border-color:rgba(17,17,17,.2)!important}
+[data-theme="light"] .cta p.body{color:var(--grey-body)}
+[data-theme="light"] .cta__contact,[data-theme="light"] .cta__contact a{color:var(--black)}
+[data-theme="light"] .cta__contact a{border-bottom-color:rgba(17,17,17,.25)}
+[data-theme="light"] .cta__contact a:hover{border-color:var(--black)}
+[data-theme="light"] .cta__office a:hover{color:var(--black)}
+
+/* footer */
+[data-theme="light"] footer{background:#f1f1f4;border-top-color:var(--border-light);color:var(--grey-body)}
+[data-theme="light"] .footer__top{border-bottom-color:rgba(17,17,17,.1)}
+[data-theme="light"] .footer__brand p{color:var(--grey-faint)}
+[data-theme="light"] footer ul a{color:var(--grey-body)}
+[data-theme="light"] footer ul a:hover,[data-theme="light"] .footer__bottom a:hover,[data-theme="light"] .footer__locs a:hover{color:var(--black)}
